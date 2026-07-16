@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import logoGreen from "../assets/logo/logo_green.png";
+
+const title = "Inquiry Received | Smart Sewing Solutions";
+const description =
+  "Thank you for contacting Smart Sewing Solutions. We will respond to your industrial sewing machine inquiry as soon as possible.";
+---
+
+<BaseLayout title={title} description={description}>
+  <main class="grid min-h-screen place-items-center bg-paper px-4 py-16">
+    <section class="w-full max-w-xl rounded-lg border border-line bg-white p-8 text-center shadow-premium sm:p-10">
+      <Image src={logoGreen} alt="Smart Sewing Solutions logo" class="mx-auto h-20 w-20 rounded-lg object-cover" />
+      <p class="mt-8 text-sm font-black uppercase text-brand-deep">Inquiry received</p>
+      <h1 class="mt-3 text-3xl font-black leading-tight text-charcoal sm:text-4xl">Thank you for contacting us.</h1>
+      <p class="mt-5 text-base leading-8 text-steel">
+        Your message has been submitted. For urgent machine service, rental availability or spare parts, please call
+        01716-253589.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <a class="rounded-lg bg-brand px-6 py-3 text-sm font-black text-brand-dark transition hover:bg-brand-deep hover:text-white" href="/">
+          Back to home
+        </a>
+        <a class="rounded-lg border border-line px-6 py-3 text-sm font-black text-brand-deep transition hover:border-brand hover:bg-brand-soft" href="tel:+8801716253589">
+          Call now
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

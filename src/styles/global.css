@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #5ecb78;
+  --color-brand-deep: #0e3f2c;
+  --color-brand-dark: #08291f;
+  --color-brand-soft: #e9f8ee;
+  --color-charcoal: #151817;
+  --color-charcoal-soft: #2b302e;
+  --color-steel: #65706b;
+  --color-steel-light: #dde4e0;
+  --color-paper: #f7f9f6;
+  --color-line: #dce4df;
+  --shadow-premium: 0 18px 60px rgba(8, 41, 31, 0.12);
+  --shadow-lift: 0 14px 36px rgba(21, 24, 23, 0.14);
+  --animate-fade-up: fade-up 700ms ease-out both;
+  --animate-scale-in: scale-in 700ms ease-out both;
+}
+
+:root {
+  color-scheme: light;
+  --brand: #5ecb78;
+  --brand-deep: #0e3f2c;
+  --charcoal: #151817;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: #f7f9f6;
+  color: var(--charcoal);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+body::selection {
+  background: rgba(94, 203, 120, 0.32);
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(94, 203, 120, 0.8);
+  outline-offset: 3px;
+}
+
+.section-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: #0e3f2c;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.section-kicker::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background: #5ecb78;
+}
+
+.section-kicker.on-dark {
+  color: #5ecb78;
+}
+
+.field-label {
+  display: grid;
+  gap: 0.45rem;
+  color: #2b302e;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.field-control {
+  width: 100%;
+  border: 1px solid #cfd8d3;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0.9rem 0.95rem;
+  color: #151817;
+  font-size: 1rem;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.field-control:focus {
+  border-color: #5ecb78;
+  box-shadow: 0 0 0 4px rgba(94, 203, 120, 0.16);
+}
+
+.premium-card {
+  border: 1px solid rgba(14, 63, 44, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 60px rgba(8, 41, 31, 0.08);
+}
+
+.reveal {
+  animation: fade-up 720ms ease-out both;
+}
+
+.reveal-delay-1 {
+  animation-delay: 100ms;
+}
+
+.reveal-delay-2 {
+  animation-delay: 200ms;
+}
+
+.reveal-delay-3 {
+  animation-delay: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

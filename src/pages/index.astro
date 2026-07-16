@@ -1,0 +1,542 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+import logoGreen from "../assets/logo/logo_green.png";
+import logoWhite from "../assets/logo/logo_white.png";
+import padBanner from "../assets/banners/pad_banner.png";
+import shopfront from "../assets/shop-photos/shopfront.png";
+import interiorOne from "../assets/shop-photos/interior_1.png";
+import interiorTwo from "../assets/shop-photos/interior_2.png";
+
+const title =
+  "Smart Sewing Solutions | Industrial Sewing Machine Rental, Supply and Service";
+const description =
+  "Smart Sewing Solutions provides industrial sewing machine rental, supply, servicing, spare parts and technical support for garment factories and workshops in Chattogram.";
+
+const phonePrimary = "01716-253589";
+const phoneSecondary = "01621-627030";
+const phonePrimaryHref = "tel:+8801716253589";
+const phoneSecondaryHref = "tel:+8801621627030";
+const email = "smartsewingsolutions.bd@gmail.com";
+const whatsappHref =
+  "https://wa.me/8801716253589?text=Hello%20Smart%20Sewing%20Solutions%2C%20I%20want%20to%20inquire%20about%20industrial%20sewing%20machines.";
+const location =
+  "233, Port City Complex, Dewanhat, Chattogram, Bangladesh";
+const mapQuery = encodeURIComponent(location);
+const mapHref = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+
+const navItems = [
+  ["Services", "#services"],
+  ["Machines", "#machines"],
+  ["Gallery", "#gallery"],
+  ["Inquiry", "#inquiry"],
+  ["Contact", "#contact"]
+];
+
+const services = [
+  {
+    name: "Machine rental",
+    copy:
+      "Flexible industrial sewing machine rental for production runs, overflow orders and new lines."
+  },
+  {
+    name: "Machine supply",
+    copy:
+      "New and selected ready-to-work machines matched to your garment process and budget."
+  },
+  {
+    name: "Service and repair",
+    copy:
+      "Routine maintenance, troubleshooting and practical technical support for shop-floor uptime."
+  },
+  {
+    name: "Spare parts",
+    copy:
+      "Needles, folders, motors, stands, attachments and essential parts for common machine types."
+  },
+  {
+    name: "Factory support",
+    copy:
+      "Advice for garment factories, workshops and CEPZ-area production teams setting up lines."
+  }
+];
+
+const categories = [
+  ["Lockstitch machines", "General stitching, assembly lines, light to medium garments"],
+  ["Overlock and interlock", "Seaming, edge finishing, knitwear and high-volume production"],
+  ["Flatbed and cylinder-bed", "Special operations, tubular work and workshop flexibility"],
+  ["Buttonhole and bartack", "Reinforcement, fastening and finishing requirements"],
+  ["Heavy-duty machines", "Denim, thick materials and higher-load production work"],
+  ["Attachments and spares", "Folders, binders, guides, motors, tables and maintenance parts"]
+];
+
+const reasons = [
+  "Local Chattogram support with practical access for Dewanhat, Agrabad and CEPZ customers.",
+  "Rental, supply, service and parts handled from one focused industrial sewing team.",
+  "Machines are checked for stitch quality, motor response and production readiness.",
+  "Clear phone, WhatsApp and email inquiry paths for fast purchase or service requests."
+];
+
+const gallery = [
+  {
+    src: shopfront,
+    alt: "Smart Sewing Solutions storefront with industrial sewing machines inside",
+    label: "Dewanhat shopfront"
+  },
+  {
+    src: interiorOne,
+    alt: "Interior showroom with industrial sewing machines and service desks",
+    label: "Machine showroom"
+  },
+  {
+    src: interiorTwo,
+    alt: "Smart Sewing Solutions interior with sewing machines and technical support area",
+    label: "Service floor"
+  }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Smart Sewing Solutions",
+  url: "https://smartsewing.shop",
+  image: "https://smartsewing.shop/assets/banners/pad_banner.png",
+  telephone: ["+8801716253589", "+8801621627030"],
+  email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "233, Port City Complex, Dewanhat",
+    addressLocality: "Chattogram",
+    addressCountry: "BD"
+  },
+  areaServed: ["Chattogram", "CEPZ", "Bangladesh"],
+  description
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-charcoal/88 backdrop-blur-xl">
+    <div class="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <a href="#top" class="flex min-w-0 items-center gap-3 text-white" aria-label="Smart Sewing Solutions home">
+        <Image
+          src={logoGreen}
+          alt=""
+          class="h-11 w-11 shrink-0 rounded-lg border border-white/15 object-cover"
+          loading="eager"
+        />
+        <span class="min-w-0">
+          <span class="block truncate text-base font-extrabold leading-5 sm:text-lg">Smart Sewing Solutions</span>
+          <span class="hidden text-xs font-semibold text-white/68 sm:block">Rental | Supply | Service</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-semibold text-white/78 lg:flex" aria-label="Main navigation">
+        {
+          navItems.map(([label, href]) => (
+            <a class="transition hover:text-white" href={href}>
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a
+          href={whatsappHref}
+          class="hidden rounded-lg border border-white/18 px-4 py-2.5 text-sm font-extrabold text-white transition hover:border-brand hover:bg-white/8 sm:inline-flex"
+        >
+          WhatsApp
+        </a>
+        <a
+          href={phonePrimaryHref}
+          class="inline-flex rounded-lg bg-brand px-4 py-2.5 text-sm font-extrabold text-brand-dark shadow-lg shadow-brand/20 transition hover:bg-white"
+        >
+          Call now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="relative flex min-h-[86svh] items-end overflow-hidden bg-charcoal pt-24 text-white">
+      <Image
+        src={shopfront}
+        alt="Smart Sewing Solutions storefront in Chattogram"
+        class="absolute inset-0 h-full w-full object-cover"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,41,31,0.92)_0%,rgba(21,24,23,0.74)_48%,rgba(21,24,23,0.18)_100%)]"></div>
+      <div class="absolute inset-x-0 bottom-0 h-32 bg-[linear-gradient(0deg,rgba(21,24,23,0.92),rgba(21,24,23,0))]"></div>
+
+      <div class="section-shell relative z-10 pb-12 pt-28 sm:pb-16 lg:pb-20">
+        <div class="max-w-3xl">
+          <div class="reveal inline-flex items-center gap-3 rounded-lg border border-white/16 bg-white/8 px-3.5 py-2 text-xs font-extrabold uppercase text-white backdrop-blur-md">
+            <span class="h-2 w-2 rounded-full bg-brand"></span>
+            Industrial sewing machines in Chattogram
+          </div>
+          <h1 class="reveal reveal-delay-1 mt-6 max-w-3xl text-4xl font-black leading-[1.04] text-white sm:text-5xl lg:text-6xl">
+            Production-ready sewing machine rental, supply and service.
+          </h1>
+          <p class="reveal reveal-delay-2 mt-6 max-w-2xl text-base leading-8 text-white/82 sm:text-lg">
+            Smart Sewing Solutions supports garment factories, workshops and production businesses with reliable machines,
+            spare parts and hands-on technical service from Dewanhat, Chattogram.
+          </p>
+          <div class="reveal reveal-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#inquiry"
+              class="inline-flex justify-center rounded-lg bg-brand px-6 py-4 text-base font-extrabold text-brand-dark shadow-lift transition hover:-translate-y-0.5 hover:bg-white"
+            >
+              Send inquiry
+            </a>
+            <a
+              href={whatsappHref}
+              class="inline-flex justify-center rounded-lg border border-white/24 bg-white/10 px-6 py-4 text-base font-extrabold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:border-brand"
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-12 grid max-w-4xl grid-cols-2 border-y border-white/16 text-white sm:grid-cols-4">
+          {
+            ["Rental", "Supply", "Service", "Spare parts"].map((item) => (
+              <div class="border-white/16 px-4 py-4 first:pl-0 sm:border-r sm:last:border-r-0">
+                <p class="text-sm font-extrabold">{item}</p>
+                <p class="mt-1 text-xs text-white/64">Industrial support</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-brand py-5">
+      <div class="section-shell">
+        <Image
+          src={padBanner}
+          alt="Smart Sewing Solutions banner with rental, supply and service contact details"
+          class="mx-auto max-h-28 w-full object-contain"
+          loading="eager"
+        />
+      </div>
+    </section>
+
+    <section id="services" class="bg-paper py-20 sm:py-24">
+      <div class="section-shell">
+        <div class="grid gap-10 lg:grid-cols-[0.9fr_1.25fr] lg:items-end">
+          <div>
+            <p class="section-kicker">Services</p>
+            <h2 class="mt-5 text-3xl font-black leading-tight text-charcoal sm:text-4xl">
+              Complete industrial sewing-machine support from one local team.
+            </h2>
+          </div>
+          <p class="max-w-2xl text-base leading-8 text-steel">
+            The site is designed for buyers and production managers who need quick answers: rent a machine, buy a machine,
+            service a line, source parts or talk with a technical person before committing.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {
+            services.map((service, index) => (
+              <article class="premium-card group min-h-56 p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+                <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-soft text-sm font-black text-brand-deep ring-1 ring-brand/30">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+                <h3 class="mt-7 text-lg font-black text-charcoal">{service.name}</h3>
+                <p class="mt-3 text-sm leading-7 text-steel">{service.copy}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="machines" class="bg-white py-20 sm:py-24">
+      <div class="section-shell">
+        <div class="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+          <div>
+            <p class="section-kicker">Machine categories</p>
+            <h2 class="mt-5 text-3xl font-black leading-tight text-charcoal sm:text-4xl">
+              Machines and parts for real production requirements.
+            </h2>
+            <p class="mt-5 text-base leading-8 text-steel">
+              From essential lockstitch machines to finishing and reinforcement equipment, the focus is practical:
+              clean stitches, reliable setup and responsive after-sales support.
+            </p>
+            <a
+              href={phonePrimaryHref}
+              class="mt-8 inline-flex rounded-lg border border-brand-deep/20 px-5 py-3 text-sm font-extrabold text-brand-deep transition hover:border-brand hover:bg-brand-soft"
+            >
+              Ask about availability
+            </a>
+          </div>
+
+          <div class="grid gap-3">
+            {
+              categories.map(([name, copy]) => (
+                <article class="grid gap-2 rounded-lg border border-line bg-paper p-5 transition hover:border-brand/60 hover:bg-white">
+                  <h3 class="text-lg font-black text-charcoal">{name}</h3>
+                  <p class="text-sm leading-7 text-steel">{copy}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us" class="bg-charcoal py-20 text-white sm:py-24">
+      <div class="section-shell">
+        <div class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <div class="overflow-hidden rounded-lg border border-white/10 bg-white/5 shadow-lift">
+            <Image
+              src={interiorTwo}
+              alt="Smart Sewing Solutions service floor with industrial sewing machines"
+              class="aspect-[4/3] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <p class="section-kicker on-dark">Why choose us</p>
+            <h2 class="mt-5 text-3xl font-black leading-tight text-white sm:text-4xl">
+              Built for factory urgency, not showroom decoration.
+            </h2>
+            <p class="mt-5 text-base leading-8 text-white/72">
+              Industrial sewing decisions affect output, delivery dates and operator confidence. Smart Sewing Solutions
+              keeps the process direct with available machines, technical service and responsive local communication.
+            </p>
+            <div class="mt-8 grid gap-4">
+              {
+                reasons.map((reason) => (
+                  <div class="grid grid-cols-[auto_1fr] gap-4 border-b border-white/10 pb-4 last:border-b-0">
+                    <span class="mt-2 h-2.5 w-2.5 rounded-full bg-brand"></span>
+                    <p class="text-sm leading-7 text-white/78">{reason}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="bg-paper py-20 sm:py-24">
+      <div class="section-shell">
+        <div class="mb-12 max-w-2xl">
+          <p class="section-kicker">Gallery</p>
+          <h2 class="mt-5 text-3xl font-black leading-tight text-charcoal sm:text-4xl">
+            A real shop, real machines and an active service floor.
+          </h2>
+        </div>
+
+        <div class="grid gap-4 lg:grid-cols-3">
+          {
+            gallery.map((photo, index) => (
+              <figure class={`group overflow-hidden rounded-lg bg-white shadow-premium ${index === 0 ? "lg:col-span-2" : ""}`}>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  class={`w-full object-cover transition duration-500 group-hover:scale-[1.025] ${
+                    index === 0 ? "aspect-[16/9]" : "aspect-[4/3]"
+                  }`}
+                  loading={index === 0 ? "eager" : "lazy"}
+                />
+                <figcaption class="border-t border-line bg-white px-5 py-4 text-sm font-extrabold text-charcoal">
+                  {photo.label}
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="inquiry" class="bg-white py-20 sm:py-24">
+      <div class="section-shell">
+        <div class="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+          <div>
+            <p class="section-kicker">Inquiry form</p>
+            <h2 class="mt-5 text-3xl font-black leading-tight text-charcoal sm:text-4xl">
+              Tell us what machine, part or service you need.
+            </h2>
+            <p class="mt-5 text-base leading-8 text-steel">
+              The form is configured for Netlify Forms, so submissions will be collected from the Netlify dashboard after deployment.
+              For urgent service, call or message on WhatsApp.
+            </p>
+            <div class="mt-8 grid gap-3 text-sm font-bold text-charcoal">
+              <a href={phonePrimaryHref} class="rounded-lg border border-line px-4 py-3 transition hover:border-brand hover:bg-brand-soft">
+                Call: {phonePrimary}
+              </a>
+              <a href={phoneSecondaryHref} class="rounded-lg border border-line px-4 py-3 transition hover:border-brand hover:bg-brand-soft">
+                Alternate: {phoneSecondary}
+              </a>
+              <a href={`mailto:${email}`} class="break-words rounded-lg border border-line px-4 py-3 transition hover:border-brand hover:bg-brand-soft">
+                {email}
+              </a>
+            </div>
+          </div>
+
+          <form
+            name="inquiry"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            action="/thank-you/"
+            class="premium-card p-5 sm:p-7"
+          >
+            <input type="hidden" name="form-name" value="inquiry" />
+            <p class="hidden">
+              <label>
+                Do not fill this out:
+                <input name="bot-field" />
+              </label>
+            </p>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="field-label">
+                Full name
+                <input class="field-control" type="text" name="name" autocomplete="name" required />
+              </label>
+              <label class="field-label">
+                Phone number
+                <input class="field-control" type="tel" name="phone" autocomplete="tel" required />
+              </label>
+              <label class="field-label">
+                Email
+                <input class="field-control" type="email" name="email" autocomplete="email" />
+              </label>
+              <label class="field-label">
+                Company or workshop
+                <input class="field-control" type="text" name="company" autocomplete="organization" />
+              </label>
+              <label class="field-label">
+                Inquiry type
+                <select class="field-control" name="inquiry_type" required>
+                  <option value="">Select one</option>
+                  <option>Machine rental</option>
+                  <option>Machine supply</option>
+                  <option>Service or repair</option>
+                  <option>Spare parts</option>
+                  <option>Technical support</option>
+                </select>
+              </label>
+              <label class="field-label">
+                Machine category
+                <select class="field-control" name="machine_category">
+                  <option value="">Not sure yet</option>
+                  <option>Lockstitch</option>
+                  <option>Overlock / interlock</option>
+                  <option>Flatbed / cylinder-bed</option>
+                  <option>Buttonhole / bartack</option>
+                  <option>Heavy-duty</option>
+                  <option>Parts / attachments</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field-label mt-5">
+              What do you need?
+              <textarea
+                class="field-control min-h-36 resize-y"
+                name="message"
+                placeholder="Example: Need 6 lockstitch machines for rent, or need service support for overlock machines."
+                required></textarea>
+            </label>
+
+            <button
+              type="submit"
+              class="mt-6 inline-flex w-full justify-center rounded-lg bg-brand px-6 py-4 text-base font-black text-brand-dark transition hover:bg-brand-deep hover:text-white sm:w-auto"
+            >
+              Submit inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-paper py-20 sm:py-24">
+      <div class="section-shell">
+        <div class="grid gap-8 lg:grid-cols-[1.18fr_0.82fr] lg:items-stretch">
+          <div class="min-h-[420px] overflow-hidden rounded-lg border border-line bg-white shadow-premium">
+            <iframe
+              title="Smart Sewing Solutions location on Google Maps"
+              src={mapEmbed}
+              class="h-full min-h-[420px] w-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <div class="rounded-lg bg-brand-deep p-6 text-white shadow-lift sm:p-8">
+            <Image
+              src={logoGreen}
+              alt="Smart Sewing Solutions logo"
+              class="h-16 w-16 rounded-lg border border-white/14 object-cover"
+              loading="lazy"
+            />
+            <p class="mt-8 text-sm font-black uppercase text-brand">Contact</p>
+            <h2 class="mt-3 text-3xl font-black leading-tight">Visit or contact the shop.</h2>
+            <div class="mt-6 grid gap-4 text-sm leading-7 text-white/78">
+              <p>{location}</p>
+              <p>
+                Phone:{" "}
+                <a class="font-extrabold text-white hover:text-brand" href={phonePrimaryHref}>{phonePrimary}</a>{", "}
+                <a class="font-extrabold text-white hover:text-brand" href={phoneSecondaryHref}>{phoneSecondary}</a>
+              </p>
+              <p>
+                Email:{" "}
+                <a class="break-words font-extrabold text-white hover:text-brand" href={`mailto:${email}`}>{email}</a>
+              </p>
+            </div>
+            <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              <a
+                href={mapHref}
+                target="_blank"
+                rel="noreferrer"
+                class="inline-flex justify-center rounded-lg border border-white/18 px-5 py-3 text-sm font-extrabold text-white transition hover:border-brand hover:bg-white/8"
+              >
+                Open map
+              </a>
+              <a
+                href={whatsappHref}
+                class="inline-flex justify-center rounded-lg bg-brand px-5 py-3 text-sm font-extrabold text-brand-dark transition hover:bg-white"
+              >
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-charcoal px-4 py-10 text-white">
+    <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-[1fr_auto] sm:items-center">
+      <div class="flex items-center gap-4">
+        <Image src={logoWhite} alt="" class="h-12 w-12 rounded-lg bg-white object-cover" loading="lazy" />
+        <div>
+          <p class="text-base font-black">Smart Sewing Solutions</p>
+          <p class="mt-1 text-sm text-white/62">Industrial sewing machines | Rental | Supply | Service</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-4 text-sm font-semibold text-white/70">
+        {
+          navItems.map(([label, href]) => (
+            <a class="transition hover:text-white" href={href}>
+              {label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <div class="mx-auto mt-8 flex max-w-7xl flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {new Date().getFullYear()} Smart Sewing Solutions. All rights reserved.</p>
+      <p>smartsewing.shop</p>
+    </div>
+  </footer>
+</BaseLayout>
